@@ -10,6 +10,12 @@ import { initializeGlobalSettingsAndUi } from "./global-ui.ts";
 
 streamDeck.logger.setLevel("info");
 
+process.on("unhandledRejection", (reason) => {
+  streamDeck.logger.warn(
+    `Ignored unhandled rejection: ${reason instanceof Error ? reason.message : String(reason)}`,
+  );
+});
+
 streamDeck.actions.registerAction(new LightPresetAction());
 streamDeck.actions.registerAction(new PresetDialAction());
 streamDeck.actions.registerAction(new LightDialAction());

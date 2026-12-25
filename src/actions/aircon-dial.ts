@@ -154,9 +154,14 @@ export class AirconDialAction extends SingletonAction<AirconDialSettings> {
       clearInterval(prevTimer);
     }
     const timer = setInterval(() => {
-      void ev.action.getSettings().then((cur) =>
-        this.syncLiveStatus(ev.action, this.normalizeSettings(cur)),
-      );
+      void (async () => {
+        try {
+          const cur = await ev.action.getSettings();
+          await this.syncLiveStatus(ev.action, this.normalizeSettings(cur));
+        } catch {
+          // スリープ中や USB 切断時の getSettings タイムアウトを無視
+        }
+      })();
     }, 5 * 60_000);
     this.syncTimers.set(ev.action.id, timer);
 
