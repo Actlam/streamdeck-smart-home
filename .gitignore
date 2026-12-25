@@ -1,0 +1,16 @@
+# 一時作業・ローカル環境
+_work/
+.DS_Store
+node_modules/
+dist/
+
+# シークレット
+.env
+.env.*
+!.env.example
+
+# ビルド生成物・パッケージ・実行時ログ
+com.actlam.smart-home.sdPlugin/bin/plugin.js
+com.actlam.smart-home.sdPlugin/bin/plugin.js.map
+com.actlam.smart-home.sdPlugin/logs/
+*.streamDeckPlugin

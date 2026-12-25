@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>照明プリセット設定</title>
+    <link rel="stylesheet" href="pi.css" />
+    <script src="pi.js"></script>
+  </head>
+  <body>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="presetId">プリセット</label>
+      <div class="sdpi-control">
+        <select id="presetId" data-setting="presetId" data-dynamic-presets="true">
+          <option value="work">作業 (work)</option>
+          <option value="bias">背面光 (bias)</option>
+          <option value="meeting">会議 (meeting)</option>
+          <option value="morning">覚醒 (morning)</option>
+          <option value="cafe">カフェ (cafe)</option>
+          <option value="relax">くつろぎ (relax)</option>
+          <option value="movie">映画 (movie)</option>
+          <option value="night">常夜灯 (night)</option>
+          <option value="off">消灯 (off)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-note">
+      ボタン上部の3つのランプ図形は左から「天井・フロア・背面」の点灯色を表します。<code>presets.json</code> で編集できます。
+    </div>
+  </body>
+</html>

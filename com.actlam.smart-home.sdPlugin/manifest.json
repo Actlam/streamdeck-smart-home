@@ -1,0 +1,171 @@
+{
+  "Name": "Smart Home Control",
+  "Version": "0.2.0.0",
+  "Author": "Actlam",
+  "Actions": [
+    {
+      "Name": "照明プリセット",
+      "UUID": "com.actlam.smart-home.light-preset",
+      "Icon": "imgs/actions/light/icon",
+      "Tooltip": "照明3台（SwitchBot / Tapo）に定義済みプリセットを一括適用します。",
+      "PropertyInspectorPath": "ui/light-preset.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/light/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "プリセット選択ダイヤル",
+      "UUID": "com.actlam.smart-home.preset-dial",
+      "Icon": "imgs/actions/light/icon",
+      "Tooltip": "ダイヤル1つで全照明プリセットを巡回選択し、押し込みで適用します。",
+      "PropertyInspectorPath": "ui/preset-dial.html",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "layouts/full-canvas.json",
+        "TriggerDescription": {
+          "Rotate": "プリセット選択",
+          "Push": "プリセット適用",
+          "Touch": "プリセット適用"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/actions/light/key"
+        }
+      ]
+    },
+    {
+      "Name": "照明 調光・調色ダイヤル",
+      "UUID": "com.actlam.smart-home.light-dial",
+      "Icon": "imgs/actions/light/icon",
+      "Tooltip": "ダイヤルで明るさまたは色温度を調整し、液晶タップで切替、押し込みで ON / OFF します。",
+      "PropertyInspectorPath": "ui/light-dial.html",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "layouts/full-canvas.json",
+        "TriggerDescription": {
+          "Rotate": "明るさ / 色温度",
+          "Push": "ON / OFF 切替",
+          "Touch": "明るさ⇄色温度 切替"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/actions/light/key"
+        }
+      ]
+    },
+    {
+      "Name": "エアコン 温度ダイヤル",
+      "UUID": "com.actlam.smart-home.aircon-dial",
+      "Icon": "imgs/actions/aircon/icon",
+      "Tooltip": "ダイヤルでエアコン設定温度を変更し、押し込みで電源、タッチでモードを切り替えます。",
+      "PropertyInspectorPath": "ui/aircon-dial.html",
+      "Controllers": [
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "layouts/full-canvas.json",
+        "TriggerDescription": {
+          "Rotate": "設定温度 ±1℃",
+          "Push": "電源 ON / OFF",
+          "Touch": "モード切替"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/actions/aircon/key"
+        }
+      ]
+    },
+    {
+      "Name": "エアコン ワンタッチ操作",
+      "UUID": "com.actlam.smart-home.aircon-key",
+      "Icon": "imgs/actions/aircon/icon",
+      "Tooltip": "エアコンの冷暖房プリセット実行または電源 OFF をワンタッチで行います。",
+      "PropertyInspectorPath": "ui/aircon-key.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/aircon/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "CO2・温湿度モニター",
+      "UUID": "com.actlam.smart-home.co2-monitor",
+      "Icon": "imgs/actions/co2/icon",
+      "Tooltip": "部屋の CO2 濃度・温度・湿度を常時表示し、換気タイミングを色分けで知らせます（キー・ダイヤル両対応）。",
+      "PropertyInspectorPath": "ui/co2-monitor.html",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Encoder": {
+        "layout": "layouts/full-canvas.json",
+        "TriggerDescription": {
+          "Push": "今すぐ更新",
+          "Touch": "今すぐ更新"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/actions/co2/key",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "一括シーンマクロ",
+      "UUID": "com.actlam.smart-home.room-macro",
+      "Icon": "imgs/actions/macro/icon",
+      "Tooltip": "退室・おやすみ（全照明＋エアコン同時 OFF、eufy 掃除連動）や作業開始を1ボタンで実行します。",
+      "PropertyInspectorPath": "ui/room-macro.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/macro/key",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ],
+  "Category": "Smart Home Control",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "CodePath": "bin/plugin.js",
+  "Description": "部屋の照明プリセット（SwitchBot / Tapo）・エアコン・CO2モニターを操作する個人用プラグイン。",
+  "Icon": "imgs/plugin/marketplace",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  },
+  "UUID": "com.actlam.smart-home"
+}

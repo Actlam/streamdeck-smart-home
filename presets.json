@@ -1,0 +1,58 @@
+{
+  "presets": {
+    "work": {
+      "label": "作業",
+      "ceiling": { "on": true, "brightness": 100, "colorTemp": 5000 },
+      "floor": { "on": true, "brightness": 70, "colorTemp": 4500 },
+      "tapo": { "on": true, "brightness": 60, "color": "#FFE8CC" }
+    },
+    "bias": {
+      "label": "背面光",
+      "ceiling": { "on": false },
+      "floor": { "on": true, "brightness": 25, "colorTemp": 4500 },
+      "tapo": { "on": true, "brightness": 55, "color": "#F0F4FF" }
+    },
+    "meeting": {
+      "label": "会議",
+      "ceiling": { "on": true, "brightness": 85, "colorTemp": 5000 },
+      "floor": { "on": true, "brightness": 40, "color": "#FFB86C" },
+      "tapo": { "on": true, "brightness": 90, "color": "#FFF5E6" }
+    },
+    "morning": {
+      "label": "覚醒",
+      "ceiling": { "on": true, "brightness": 100, "colorTemp": 6500 },
+      "floor": { "on": true, "brightness": 100, "colorTemp": 6500 },
+      "tapo": { "on": true, "brightness": 100, "color": "#E0F7FF" }
+    },
+    "cafe": {
+      "label": "カフェ",
+      "ceiling": { "on": true, "brightness": 35, "colorTemp": 2700 },
+      "floor": { "on": true, "brightness": 60, "color": "#FF8C24" },
+      "tapo": { "on": true, "brightness": 45, "color": "#FF7B1C" }
+    },
+    "relax": {
+      "label": "くつろぎ",
+      "ceiling": { "on": false },
+      "floor": { "on": true, "brightness": 55, "color": "#FF9E44" },
+      "tapo": { "on": true, "brightness": 45, "color": "#FF8C32" }
+    },
+    "movie": {
+      "label": "映画",
+      "ceiling": { "on": false },
+      "floor": { "on": true, "brightness": 35, "color": "#6C3BFF" },
+      "tapo": { "on": true, "brightness": 35, "color": "#00B4D8" }
+    },
+    "night": {
+      "label": "常夜灯",
+      "ceiling": { "on": false },
+      "floor": { "on": true, "brightness": 15, "color": "#FF7B29" },
+      "tapo": { "on": false }
+    },
+    "off": {
+      "label": "消灯",
+      "ceiling": { "on": false },
+      "floor": { "on": false },
+      "tapo": { "on": false }
+    }
+  }
+}

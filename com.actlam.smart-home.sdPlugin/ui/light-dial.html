@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>照明 調光・調色ダイヤル設定</title>
+    <link rel="stylesheet" href="pi.css" />
+    <script src="pi.js"></script>
+  </head>
+  <body>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="target">対象ライト</label>
+      <div class="sdpi-control">
+        <select id="target" data-setting="target">
+          <option value="all">全照明まとめて (all)</option>
+          <option value="ceiling">シーリングライト (ceiling)</option>
+          <option value="floor">RGBIC フロアライト (floor)</option>
+          <option value="tapo">Tapo L900-5 (tapo)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="controlMode">操作モード</label>
+      <div class="sdpi-control">
+        <select id="controlMode" data-setting="controlMode">
+          <option value="brightness">明るさ (%)</option>
+          <option value="colorTemp">色温度 (2700K〜6500K)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="step">明るさ刻み</label>
+      <div class="sdpi-control">
+        <select id="step" data-setting="step" data-type="number">
+          <option value="2">2%</option>
+          <option value="5">5% (標準)</option>
+          <option value="10">10%</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="tempStep">色温度刻み</label>
+      <div class="sdpi-control">
+        <select id="tempStep" data-setting="tempStep" data-type="number">
+          <option value="100">100K</option>
+          <option value="200">200K (標準)</option>
+          <option value="400">400K</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-note">
+      液晶タップ: <strong>明るさ ⇄ 色温度</strong> を切替 / 押し込み: <strong>ON・OFF</strong> / 回転: 0.45秒デバウンス送信（Tapo も色温度に合わせた色味へ連動します）
+    </div>
+  </body>
+</html>

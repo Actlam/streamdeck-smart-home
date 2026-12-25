@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>一括シーンマクロ設定</title>
+    <link rel="stylesheet" href="pi.css" />
+    <script src="pi.js"></script>
+  </head>
+  <body>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="macroType">シーン動作</label>
+      <div class="sdpi-control">
+        <select id="macroType" data-setting="macroType">
+          <option value="all-off">退室・おやすみ (全照明 OFF + エアコン OFF)</option>
+          <option value="leave-clean">外出＋掃除 (全照明 OFF + エアコン OFF + eufy オン)</option>
+          <option value="welcome-work">作業スタート (作業照明 ON + エアコン ON)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="acMode">開始時ACモード</label>
+      <div class="sdpi-control">
+        <select id="acMode" data-setting="acMode">
+          <option value="warm">暖房 (warm)</option>
+          <option value="cool">冷房 (cool)</option>
+          <option value="dry">除湿 (dry)</option>
+          <option value="auto">自動 (auto)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="acTemp">開始時AC温度</label>
+      <div class="sdpi-control">
+        <input id="acTemp" type="number" min="16" max="32" step="1" data-setting="acTemp" data-type="number" />
+      </div>
+    </div>
+    <div class="sdpi-note">
+      「開始時ACモード・温度」は「作業スタート」選択時に使われます。
+    </div>
+  </body>
+</html>

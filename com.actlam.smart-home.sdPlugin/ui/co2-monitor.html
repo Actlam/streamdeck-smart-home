@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>CO2・温湿度モニター設定</title>
+    <link rel="stylesheet" href="pi.css" />
+    <script src="pi.js"></script>
+  </head>
+  <body>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="showClimate">表示項目</label>
+      <div class="sdpi-control">
+        <select id="showClimate" data-setting="showClimate" data-type="boolean">
+          <option value="true">CO2 ＋ 温湿度</option>
+          <option value="false">CO2 数値のみ (シンプル)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="refreshMinutes">自動更新間隔</label>
+      <div class="sdpi-control">
+        <select id="refreshMinutes" data-setting="refreshMinutes" data-type="number">
+          <option value="1">1分ごと</option>
+          <option value="3">3分ごと</option>
+          <option value="5">5分ごと (標準)</option>
+          <option value="10">10分ごと</option>
+        </select>
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="warnThreshold">注意 (黄) ppm</label>
+      <div class="sdpi-control">
+        <input id="warnThreshold" type="number" min="600" max="2500" step="100" data-setting="warnThreshold" data-type="number" />
+      </div>
+    </div>
+    <div class="sdpi-row">
+      <label class="sdpi-label" for="alertThreshold">換気 (赤) ppm</label>
+      <div class="sdpi-control">
+        <input id="alertThreshold" type="number" min="800" max="3500" step="100" data-setting="alertThreshold" data-type="number" />
+      </div>
+    </div>
+    <div class="sdpi-note">
+      緑＝快適、黄＝注意、赤＝換気サインです。押す（またはタップ）とその場で最新値を取得します。
+    </div>
+  </body>
+</html>

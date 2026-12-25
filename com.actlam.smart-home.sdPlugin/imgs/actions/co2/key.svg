@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <rect width="144" height="144" rx="22" fill="#0F172A"/>
+  <circle cx="72" cy="64" r="34" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-width="4"/>
+  <text x="72" y="72" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="800">CO₂</text>
+</svg>

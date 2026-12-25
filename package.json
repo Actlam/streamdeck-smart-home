@@ -1,0 +1,26 @@
+{
+  "name": "streamdeck-smart-home",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "node --env-file-if-exists=.env src/cli.ts",
+    "check": "node --env-file-if-exists=.env src/cli.ts check",
+    "autofill": "node --env-file-if-exists=.env src/cli.ts autofill",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/plugin.ts --bundle --minify --platform=node --target=node24 --format=esm --banner:js=\"import { createRequire as __esbuildCreateRequire } from 'node:module'; const require = __esbuildCreateRequire(import.meta.url);\" --outfile=com.actlam.smart-home.sdPlugin/bin/plugin.js",
+    "validate": "streamdeck validate com.actlam.smart-home.sdPlugin",
+    "pack": "npm run build && node -e \"require('node:fs').rmSync('com.actlam.smart-home.sdPlugin/logs',{recursive:true,force:true});require('node:fs').mkdirSync('dist',{recursive:true})\" && streamdeck pack com.actlam.smart-home.sdPlugin -o dist -f --no-update-check",
+    "link": "npm run build && streamdeck link com.actlam.smart-home.sdPlugin",
+    "restart": "npm run build && streamdeck restart com.actlam.smart-home"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.8"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.7",
+    "@types/node": "^22.13.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8.0"
+  }
+}
